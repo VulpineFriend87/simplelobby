@@ -190,6 +190,7 @@ public class Config extends OkaeriConfig {
         @CustomKey("disable_mob_spawning")
         public Toggle disableMobSpawning = new Toggle();
 
+        @Comment("Does not stop /kill")
         @CustomKey("disable_damage")
         public Toggle disableDamage = new Toggle();
 

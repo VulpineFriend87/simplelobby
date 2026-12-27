@@ -139,12 +139,36 @@ public class WorldListener implements Listener {
             return;
         }
 
+        if (isKillCommand(event)) {
+            return;
+        }
+
         if (!options().disableDamage.appliesTo(player)) {
             return;
         }
 
         event.setCancelled(true);
         Logger.debug(Aktion.DAMAGE, "Damage prevented for player: " + player.getName());
+    }
+
+    /**
+     * Tells a deliberate kill from damage the lobby should protect against. Whoever runs
+     * /kill has the permission for it, so it is let through.
+     *
+     * <p>The KILL cause is newer than the API this is built against, hence the comparison
+     * by name. Servers without it report /kill as void damage, which only the amount tells
+     * apart from actually falling into the void. Plugins with their own kill command use
+     * SUICIDE, or CUSTOM with that same amount, as EssentialsX does.</p>
+     *
+     * @param event the damage about to be dealt
+     * @return true if it comes from a kill command
+     */
+    private static boolean isKillCommand(EntityDamageEvent event) {
+        return switch (event.getCause().name()) {
+            case "KILL", "SUICIDE" -> true;
+            case "VOID", "CUSTOM" -> event.getDamage() >= Float.MAX_VALUE;
+            default -> false;
+        };
     }
 
     @EventHandler
