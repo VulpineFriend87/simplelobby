@@ -32,7 +32,7 @@ dependencies {
 
 group = "top.vulpine"
 val packageName = "simpleLobby"
-version = "2.1"
+version = "2.1.1"
 description = "A lightweight Minecraft plugin for easy lobby management and customizable spawn actions."
 
 java {
