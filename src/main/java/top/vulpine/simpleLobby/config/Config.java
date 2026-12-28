@@ -5,7 +5,6 @@ import eu.okaeri.configs.annotation.Comment;
 import eu.okaeri.configs.annotation.CustomKey;
 import eu.okaeri.configs.annotation.Header;
 import org.bukkit.GameMode;
-import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import top.vulpine.actions.action.Action;
 import top.vulpine.actions.action.impl.GamemodeAction;
@@ -69,7 +68,7 @@ public class Config extends OkaeriConfig {
 
         @Comment("Can be set using the '/sl setspawn' command in-game")
         @CustomKey("location")
-        public Location location = null;
+        public SpawnLocation location = null;
 
         @Comment("Placeholders: any PlaceholderAPI placeholder (if installed)")
         @CustomKey("actions")

@@ -51,15 +51,7 @@ public class PlayerListener implements Listener {
         }
 
         if (plugin.getConfiguration().spawn.tpOnJoin) {
-
-            org.bukkit.Location spawn = plugin.getConfiguration().spawn.location;
-            if (spawn == null || spawn.getWorld() == null) {
-                Logger.warn(Action.JOIN, "tp_on_join is enabled but the spawn location is not set. Skipping teleport for "
-                        + event.getPlayer().getName() + ".");
-            } else {
-                PlayerUtils.teleportPlayer(plugin, event.getPlayer());
-            }
-
+            PlayerUtils.teleportPlayer(plugin, event.getPlayer());
         }
 
     }

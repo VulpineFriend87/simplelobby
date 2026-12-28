@@ -41,8 +41,7 @@ public class SpawnCommand implements Listener {
             return;
         }
 
-        Location spawn = plugin.getConfiguration().spawn.location;
-        if (spawn == null || spawn.getWorld() == null) {
+        if (PlayerUtils.resolveSpawn(plugin) == null) {
             player.sendMessage(Colorize.color(plugin.getConfiguration().messages.spawnNotSet));
             return;
         }
@@ -66,11 +65,12 @@ public class SpawnCommand implements Listener {
                 locations.put(uuid, player.getLocation().clone());
 
                 WrappedTask task = plugin.getScheduler().runAtEntityLater(player, () -> {
-                    PlayerUtils.teleportPlayer(plugin, player);
                     tasks.remove(uuid);
                     locations.remove(uuid);
 
-                    plugin.getActions().run(player, plugin.getConfiguration().spawn.actions.teleported);
+                    if (PlayerUtils.teleportPlayer(plugin, player)) {
+                        plugin.getActions().run(player, plugin.getConfiguration().spawn.actions.teleported);
+                    }
                 }, ticks);
 
                 // player was gone
@@ -90,9 +90,9 @@ public class SpawnCommand implements Listener {
 
         } else {
 
-            PlayerUtils.teleportPlayer(plugin, player);
-
-            plugin.getActions().run(player, plugin.getConfiguration().spawn.actions.teleported);
+            if (PlayerUtils.teleportPlayer(plugin, player)) {
+                plugin.getActions().run(player, plugin.getConfiguration().spawn.actions.teleported);
+            }
 
         }
 

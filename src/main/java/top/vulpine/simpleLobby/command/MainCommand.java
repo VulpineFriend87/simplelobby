@@ -11,6 +11,7 @@ import top.vulpine.commons.text.Colorize;
 import top.vulpine.simpleLobby.SimpleLobby;
 import top.vulpine.simpleLobby.command.annotation.RequiresPermission;
 import top.vulpine.simpleLobby.config.Config;
+import top.vulpine.simpleLobby.config.SpawnLocation;
 
 @Getter
 @Command({"simplelobby", "sl", "slobby"})
@@ -56,7 +57,7 @@ public class MainCommand {
         Config config = plugin.getConfiguration();
         Location location = player.getLocation();
 
-        config.spawn.location = location;
+        config.spawn.location = SpawnLocation.of(location);
         config.save();
 
         player.sendMessage(Colorize.color(
