@@ -1,6 +1,6 @@
 <a href="https://modrinth.com/plugin/simplelobby"><img alt="Available on Modrinth" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/modrinth_vector.svg"></a>
-<img alt="Works on Paper 1.18.2+" height="56" src="https://u.vulpine.top/u/AIB6AM.svg">
-<img alt="Requires Java 17+" height="56" src="https://u.vulpine.top/u/ggP6Ta.svg">
+<img alt="Works on Paper 1.18.2+" height="56" src="https://m.v87.eu/u/AIB6AM.svg">
+<img alt="Requires Java 17+" height="56" src="https://m.v87.eu/u/ggP6Ta.svg">
 
 SimpleLobby is a lightweight, flexible, and powerful plugin designed for easy lobby management and spawn-setting on your Minecraft server. Whether you need an authentication lobby, a world with custom join actions, or just a simple spawn point, SimpleLobby is the plugin you are looking for.
 
